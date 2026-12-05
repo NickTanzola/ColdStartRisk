@@ -1,5 +1,5 @@
-import csv, re, sys, collections as C
-d = sys.argv[1]
+import csv, re, sys, os, collections as C
+d = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
 sp = list(csv.DictReader(open(f"{d}/registry_spot.csv", encoding="utf8")))
 um = list(csv.DictReader(open(f"{d}/registry_um.csv", encoding="utf8")))
 for name, rows in [("spot", sp), ("um", um)]:

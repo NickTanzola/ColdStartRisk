@@ -5,13 +5,14 @@ monthly aggTrades archive, then its first and last archived month.
 Compare with the live exchangeInfo to flag delisted symbols.
 Usage: python listing_registry.py OUTDIR
 """
+import os
 import urllib.error, csv, json, sys, re, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 
 S3 = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
 NS = "{http://s3.amazonaws.com/doc/2006-03-01/}"
-OUT = sys.argv[1]
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
 
 
 def get(url, tries=6):
@@ -58,7 +59,6 @@ LIVE = {
 }
 
 summary = {}
-import os
 for mkt, pfx in MARKETS.items():
     if os.path.exists(f"{OUT}/registry_{mkt}.csv"):
         continue
